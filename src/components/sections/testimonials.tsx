@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, Shield, CreditCard, Mail } from "lucide-react";
+import { Sparkles, CalendarCheck, CreditCard, Mail } from "lucide-react";
 import { SignupCta } from "@/components/shared/signup-cta";
 
 const trustItems = [
-  { icon: Shield, label: "Free during beta" },
+  { icon: CalendarCheck, label: "1 free meeting a month" },
   { icon: CreditCard, label: "No credit card required" },
   { icon: Mail, label: "No spam, ever" },
 ];

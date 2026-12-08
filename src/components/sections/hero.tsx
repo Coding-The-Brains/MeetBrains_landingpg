@@ -105,7 +105,7 @@ export function Hero() {
               className="mt-6 text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-5xl font-extrabold tracking-[-0.03em] leading-[1.14] sm:leading-[1.12]"
             >
               Your AI agent that
-              <br className="hidden sm:block" />
+              <br className="hidden sm:block" />{" "}
               actually{" "}
               <span className="relative inline-flex items-center">
                 <span className="text-gradient animate-gradient-shift">speaks</span>

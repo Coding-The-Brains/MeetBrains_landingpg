@@ -4,6 +4,7 @@ import { TrustBar } from "@/components/sections/trust-bar";
 import { ProblemSolution } from "@/components/sections/problem-solution";
 import { Features } from "@/components/sections/features";
 import { HowItWorks } from "@/components/sections/how-it-works";
+import { Pricing } from "@/components/sections/pricing";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Footer } from "@/components/shared/footer";
 
@@ -34,6 +35,7 @@ export default function Home() {
           <ProblemSolution />
           <Features />
           <HowItWorks />
+          <Pricing />
           <Testimonials />
         </div>
       </main>

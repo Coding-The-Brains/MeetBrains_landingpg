@@ -11,6 +11,7 @@ import { SIGNUP_URL, LOGIN_URL } from "./signup-cta";
 const navLinks = [
   { label: "Features", href: "#features" },
   { label: "How It Works", href: "#how-it-works" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Sign in", href: LOGIN_URL },
 ];
 
@@ -104,7 +105,7 @@ export function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="relative px-4 py-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer rounded-full"
+                  className="relative px-3 lg:px-4 py-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer rounded-full"
                 >
                   <span
                     className={`relative z-10 ${
@@ -231,7 +232,7 @@ export function Navbar() {
                   </a>
                 </Button>
                 <p className="text-[10px] text-center text-muted-foreground/60">
-                  Free during beta &middot; No credit card
+                  1 free meeting a month &middot; No credit card
                 </p>
               </motion.div>
             </motion.aside>
