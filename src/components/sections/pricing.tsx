@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SIGNUP_URL } from "@/components/shared/signup-cta";
@@ -65,6 +66,41 @@ const plans = [
   },
 ];
 
+/**
+ * The price, spinning down from higher numbers as it scrolls into view.
+ *
+ * A reel rests on its first digit, the real one, so the price is right before, after and without
+ * the animation. The digits are CSS content: in the page's text the price is written once.
+ */
+function RollingPrice({ price }: { price: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+
+  return (
+    <span ref={ref} className="text-4xl font-extrabold tracking-[-0.02em] tabular-nums">
+      <span className="sr-only">{price}</span>
+      <span
+        aria-hidden="true"
+        className="inline-flex items-start h-[1.1em] leading-[1.1] overflow-hidden [mask-image:linear-gradient(transparent,#000_15%,#000_85%,transparent)]"
+      >
+        {[...price].map((char, i) => (
+          <span
+            key={i}
+            data-reel={
+              char === "$" ? char : Array.from({ length: 20 }, (_, n) => (Number(char) + n) % 10).join("\n")
+            }
+            style={{ animationDuration: `${0.8 + i * 0.15}s` }}
+            className={cn(
+              "before:content-[attr(data-reel)] before:whitespace-pre",
+              inView && char !== "$" && "animate-price-roll"
+            )}
+          />
+        ))}
+      </span>
+    </span>
+  );
+}
+
 export function Pricing() {
   return (
     <section id="pricing" className="py-20 sm:py-28 bg-muted relative section-glow-top">
@@ -113,7 +149,7 @@ export function Pricing() {
               </div>
 
               <p className="mt-3">
-                <span className="text-4xl font-extrabold tracking-[-0.02em]">{plan.price}</span>{" "}
+                <RollingPrice price={plan.price} />{" "}
                 <span className="text-sm text-muted-foreground">a month</span>
               </p>
               <p className="mt-1 text-xs text-muted-foreground">{plan.yearly}</p>
