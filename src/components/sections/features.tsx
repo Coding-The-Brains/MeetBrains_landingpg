@@ -7,7 +7,7 @@ const heroFeature = {
   icon: Bot,
   title: "Custom AI Agents",
   description:
-    "Build agents with unique personalities: set formality, humor, assertiveness. Choose from 8 voices and 4 LLM models. Each agent remembers your documents and adapts to your team's context.",
+    "Build agents with unique personalities: set formality, humor, assertiveness. Choose from 8 voices. Each agent remembers your documents and adapts to your team's context.",
   iconBg: "bg-primary/10 dark:bg-primary/15",
   iconColor: "text-primary",
 };
