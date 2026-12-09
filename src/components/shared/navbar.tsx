@@ -106,7 +106,8 @@ export function Navbar() {
           }`}
         >
           {/* Left: Logo */}
-          <Logo />
+          {/* Below 360px the wordmark would run under Get started; the mark alone keeps its name for screen readers. */}
+          <Logo className="max-[359px]:[&>span]:hidden" />
 
           {/* Center: Desktop nav links (pill style) */}
           <div className="hidden md:flex items-center gap-1 rounded-full bg-muted/60 dark:bg-muted/40 border border-border/50 px-1.5 py-1">
