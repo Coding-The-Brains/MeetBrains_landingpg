@@ -173,7 +173,7 @@ export function Pricing() {
                 variant={plan.tag ? "default" : "outline"}
                 className="mt-auto w-full h-11 rounded-xl cursor-pointer font-semibold"
               >
-                <a href={SIGNUP_URL} aria-label={`Get started with ${plan.name}`}>
+                <a href={plan.name === "Free" ? SIGNUP_URL : `${SIGNUP_URL}?next=/billing`} aria-label={`Get started with ${plan.name}`}>
                   Get started
                 </a>
               </Button>
@@ -183,8 +183,9 @@ export function Pricing() {
 
         <div className="mt-8 text-center text-sm text-muted-foreground leading-relaxed space-y-1">
           <p>
-            Every plan starts with a free account and includes a full report
-            after each meeting. Cancel any time. Prices are in US dollars.
+            Every plan starts with a free account. Pick a paid plan and you go
+            straight to Billing to pay once you have signed up. Every meeting
+            ends with a full report. Cancel any time. Prices are in US dollars.
           </p>
           <p>
             Extra meetings are $12 each, in packs of 5. Need more than 40 a month?{" "}

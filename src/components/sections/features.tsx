@@ -17,7 +17,7 @@ const features = [
     icon: Mic,
     title: "Real Voice Participation",
     description:
-      "Your agent speaks in the meeting with sub-second latency. Greets participants, answers questions, and engages naturally.",
+      "Your agent answers out loud, in real time. It greets participants, answers questions, and engages naturally.",
     iconBg: "bg-muted",
     iconColor: "text-muted-foreground",
   },

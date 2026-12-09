@@ -23,7 +23,8 @@ export function RotatingText() {
 
   return (
     <span className="relative inline-grid min-h-[1.2em] align-bottom leading-[1.15]">
-      <AnimatePresence mode="wait">
+      {/* initial={false}: the first phrase is in the server HTML, visible before any JavaScript. */}
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={phrases[index]}
           initial={{ y: 30, opacity: 0, filter: "blur(4px)" }}

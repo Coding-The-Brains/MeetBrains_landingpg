@@ -29,7 +29,7 @@ function resolveSiteUrl() {
 const siteUrl = resolveSiteUrl();
 const siteTitle = "MeetBrains - Your AI Agent That Actually Speaks in Meetings";
 const siteDescription =
-  "MeetBrains sends a custom AI agent to your Zoom, Google Meet, or Teams calls. It greets participants, answers questions using your documents, and delivers a full report after.";
+  "MeetBrains sends a custom AI agent to your Zoom and Google Meet calls, and to Microsoft Teams on Pro. It greets participants, answers questions using your documents, and delivers a full report after.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteTitle,
     description:
-      "Send a custom AI agent to your Zoom, Google Meet, or Teams calls. It greets participants, answers questions using your documents, and delivers a full report after.",
+      "Send a custom AI agent to your Zoom and Google Meet calls, and to Microsoft Teams on Pro. It greets participants, answers questions using your documents, and delivers a full report after.",
     type: "website",
     url: "/",
     siteName: "MeetBrains",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description:
-      "Send a custom AI agent to your Zoom, Google Meet, or Teams calls. It greets participants, answers questions using your documents, and delivers a full report after.",
+      "Send a custom AI agent to your Zoom and Google Meet calls, and to Microsoft Teams on Pro. It greets participants, answers questions using your documents, and delivers a full report after.",
   },
 };
 

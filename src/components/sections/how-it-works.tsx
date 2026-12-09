@@ -19,7 +19,7 @@ const steps = [
     number: "02",
     title: "Delegate your meeting",
     description:
-      "Connect your calendar or paste a meeting link. Your agent joins automatically, greets participants, and speaks in real-time.",
+      "Paste a meeting link, or pick a meeting from your Google Calendar. Your agent joins at the start time, greets participants, and speaks in real time.",
     detail: "Zero effort required",
     iconBg: "bg-primary/10 dark:bg-primary/15",
     iconColor: "text-primary",

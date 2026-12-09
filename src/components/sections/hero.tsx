@@ -32,13 +32,10 @@ function PlatformLogos() {
       {[
         { Icon: ZoomIcon, label: "Zoom" },
         { Icon: GoogleMeetIcon, label: "Meet" },
-        { Icon: MicrosoftTeamsIcon, label: "Teams" },
-      ].map(({ Icon, label }, i) => (
+        { Icon: MicrosoftTeamsIcon, label: "Teams on Pro" },
+      ].map(({ Icon, label }) => (
         <motion.div
           key={label}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.9 + i * 0.1, duration: 0.4, type: "spring", stiffness: 200 }}
           whileHover={{ scale: 1.06, y: -1 }}
           className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted border border-border cursor-default"
         >
@@ -82,9 +79,12 @@ export function Hero() {
         <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center">
 
           {/* ─── Left: Text content ─── */}
+          {/* initial={false}: the server sends this text already visible. Fading it in from 0 left a
+              phone on a slow connection looking at a blank screen for several seconds, until the
+              page's JavaScript had loaded. */}
           <motion.div
             variants={container}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="flex flex-col items-start text-left max-lg:items-center max-lg:text-center"
           >
@@ -127,8 +127,8 @@ export function Hero() {
               variants={item}
               className="mt-5 text-base sm:text-[17px] text-muted-foreground max-w-[480px] leading-[1.7]"
             >
-              Build a custom agent. Upload your docs. Send it to Zoom, Meet, or
-              Teams. Get a full report after.
+              Build a custom agent. Upload your docs. Send it to Zoom or Google
+              Meet, or to Microsoft Teams on Pro. Get a full report after.
             </motion.p>
 
             {/* Sign-up */}

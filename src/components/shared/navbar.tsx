@@ -43,6 +43,16 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
+  // Escape closes the phone menu, as people expect of anything that covers the page.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   // Lock body scroll when drawer is open
   useEffect(() => {
     if (mobileOpen) {
@@ -81,8 +91,9 @@ export function Navbar() {
   return (
     <>
       {/* ─── Top Navbar ─── */}
+      {/* initial={false}: sent visible, so the logo and button show before any JavaScript. */}
       <motion.nav
-        initial={{ y: -20, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="fixed inset-x-0 top-0 z-50 px-3"
@@ -128,13 +139,16 @@ export function Navbar() {
 
           {/* Right: Actions */}
           <div className="flex items-center gap-2.5">
-            <ThemeToggle />
+            {/* On phones the theme switch is in the menu, so the bar has room for Get started. */}
+            <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
 
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="hidden sm:block">
-              <Button asChild className="h-9 rounded-full cursor-pointer px-5 gap-2">
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} tabIndex={-1}>
+              <Button asChild className="h-11 sm:h-9 rounded-full cursor-pointer px-4 sm:px-5 gap-2">
                 <a href={SIGNUP_URL}>
                   Get started
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="hidden sm:block w-3.5 h-3.5" />
                 </a>
               </Button>
             </motion.div>
@@ -142,7 +156,8 @@ export function Navbar() {
             {/* Mobile hamburger */}
             <button
               onClick={() => setMobileOpen(true)}
-              className="md:hidden w-9 h-9 rounded-xl border border-border bg-card flex items-center justify-center cursor-pointer hover:bg-muted transition-colors"
+              aria-expanded={mobileOpen}
+              className="md:hidden w-11 h-11 sm:w-9 sm:h-9 rounded-xl border border-border bg-card flex items-center justify-center cursor-pointer hover:bg-muted transition-colors"
               aria-label="Open menu"
             >
               <Menu className="w-4 h-4 text-foreground" />
@@ -182,7 +197,7 @@ export function Navbar() {
                 <span className="text-sm font-bold text-foreground">Menu</span>
                 <button
                   onClick={closeDrawer}
-                  className="w-8 h-8 rounded-lg border border-border flex items-center justify-center cursor-pointer hover:bg-muted transition-colors"
+                  className="w-11 h-11 rounded-lg border border-border flex items-center justify-center cursor-pointer hover:bg-muted transition-colors"
                   aria-label="Close menu"
                 >
                   <X className="w-4 h-4 text-foreground" />
@@ -231,9 +246,13 @@ export function Navbar() {
                     Get started
                   </a>
                 </Button>
-                <p className="text-[10px] text-center text-muted-foreground/60">
+                <p className="text-xs text-center text-muted-foreground">
                   1 free meeting a month &middot; No credit card
                 </p>
+                <div className="flex items-center justify-between sm:hidden">
+                  <span className="text-sm text-muted-foreground">Theme</span>
+                  <ThemeToggle />
+                </div>
               </motion.div>
             </motion.aside>
           </>
