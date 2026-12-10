@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="6 August 2026"
+      updated="11 December 2026"
       intro="MeetBrains sends an AI agent into your meetings, so this policy is mostly about one thing: what happens to the recording and transcript of a conversation you and other people took part in. It is written to be read, not to be survived."
     >
       <Section title="Who we are">
@@ -94,7 +94,37 @@ export default function PrivacyPolicy() {
             Only if you connect Google Calendar, and only to read your events.
           </Row>
         </dl>
-        <p>We do not sell your data, and we do not share it for advertising.</p>
+        <p>
+          We do not sell your data. Your meetings, transcripts, reports, uploaded documents and
+          account details are never shared for advertising.
+        </p>
+      </Section>
+
+      <Section title="Cookies on this website" id="cookies">
+        <p>
+          This applies to meetbrains.ai only, not to the MeetBrains app. If you press Accept on the
+          cookie banner, we load two services that set cookies and record your visit:
+        </p>
+        <dl>
+          <Row term="Google">
+            Google Tag Manager, Google Analytics and Google Ads: which pages you view, how you
+            arrived, and whether our ads led to a visit or sign-up.
+          </Row>
+          <Row term="Meta">
+            The Meta Pixel: page views, so we can measure and target our ads on Facebook and
+            Instagram.
+          </Row>
+        </dl>
+        <p>
+          They receive your browser&rsquo;s details, the page addresses you visit and their own
+          cookie identifiers. We do not send them your name, email address or anything from your
+          meetings. Until you choose, and if you press Reject, neither service is loaded.
+        </p>
+        <p>
+          You can change your choice at any time with Cookie settings at the bottom of every page.
+          Withdrawing consent deletes their cookies from this site. We keep your choice in a cookie
+          called mb_consent for six months, then ask again.
+        </p>
       </Section>
 
       <Section title="How long we keep it">
