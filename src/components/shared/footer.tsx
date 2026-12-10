@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { Logo } from "./logo";
+import { CookieSettingsButton } from "./tracking";
 
 const footerLinks = [
   { label: "Privacy", href: "/privacy" },
@@ -46,6 +47,8 @@ export function Footer() {
               {link.label}
             </motion.a>
           ))}
+
+          <CookieSettingsButton className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer" />
 
           {/* Scroll to top */}
           <motion.button

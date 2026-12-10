@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CookieSettingsButton } from "./tracking";
 
 /**
  * Shell for the privacy policy and terms.
@@ -43,14 +44,16 @@ export function LegalPage({
         >
           hello@meetbrains.ai
         </a>
+        {" "}&middot;{" "}
+        <CookieSettingsButton className="text-foreground underline underline-offset-4 hover:no-underline" />
       </p>
     </main>
   );
 }
 
-export function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   return (
-    <section className="space-y-4">
+    <section id={id} className="scroll-mt-28 space-y-4">
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
       <div className="space-y-4 text-base leading-relaxed text-muted-foreground">{children}</div>
     </section>

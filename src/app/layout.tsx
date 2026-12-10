@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import "@fontsource-variable/geist";
 import { ThemeProvider } from "@/components/shared/theme-provider";
+import { Tracking } from "@/components/shared/tracking";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -80,7 +81,11 @@ export default function RootLayout({
         className="min-h-screen bg-background text-foreground font-sans antialiased"
         suppressHydrationWarning
       >
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          {/* Google Tag Manager and Meta Pixel, only after the visitor accepts the banner. */}
+          <Tracking />
+        </ThemeProvider>
       </body>
     </html>
   );
