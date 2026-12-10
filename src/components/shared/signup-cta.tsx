@@ -28,7 +28,8 @@ export function SignupCta({ id, align = "start" }: { id?: string; align?: "start
           : "flex flex-col items-start gap-3 max-lg:items-center"
       }
     >
-      <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+      {/* tabIndex -1: whileTap made this wrapper an extra, unlabelled Tab stop before the link. */}
+      <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} tabIndex={-1}>
         <Button
           asChild
           className="h-12 px-7 rounded-xl cursor-pointer gap-2 text-sm font-semibold"
@@ -39,6 +40,8 @@ export function SignupCta({ id, align = "start" }: { id?: string; align?: "start
           </a>
         </Button>
       </motion.div>
+
+      <p className="text-sm text-foreground/80">1 free meeting a month. No credit card.</p>
 
       <p className="text-sm text-muted-foreground">
         Already have an account?{" "}

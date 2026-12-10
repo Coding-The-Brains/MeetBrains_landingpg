@@ -191,6 +191,15 @@
   100% { transform: rotate(360deg); }
 }
 
+/* A 20-digit reel: -95% puts its last digit in the window. */
+@keyframes price-roll {
+  from { transform: translateY(-95%); filter: blur(2px); }
+}
+
+/* Not shortened but off for reduced motion: one frame of it is a wrong price. */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-price-roll { animation: price-roll 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+}
 .animate-aurora { animation: aurora 20s ease-in-out infinite; }
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-shimmer { animation: shimmer 3s ease-in-out infinite; }

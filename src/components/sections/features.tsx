@@ -7,7 +7,7 @@ const heroFeature = {
   icon: Bot,
   title: "Custom AI Agents",
   description:
-    "Build agents with unique personalities: set formality, humor, assertiveness. Choose from 8 voices and 4 LLM models. Each agent remembers your documents and adapts to your team's context.",
+    "Build agents with unique personalities: set formality, humor, assertiveness. Choose from 8 voices. Each agent remembers your documents and adapts to your team's context.",
   iconBg: "bg-primary/10 dark:bg-primary/15",
   iconColor: "text-primary",
 };
@@ -17,7 +17,7 @@ const features = [
     icon: Mic,
     title: "Real Voice Participation",
     description:
-      "Your agent speaks in the meeting with sub-second latency. Greets participants, answers questions, and engages naturally.",
+      "Your agent answers out loud, in real time. It greets participants, answers questions, and engages naturally.",
     iconBg: "bg-muted",
     iconColor: "text-muted-foreground",
   },

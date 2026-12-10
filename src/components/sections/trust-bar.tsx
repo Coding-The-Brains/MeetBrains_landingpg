@@ -6,7 +6,7 @@ import { CalendarDays, FileText, Mic, Brain, SlidersHorizontal, Monitor } from "
 const capabilities = [
   { icon: Mic, name: "Real-Time Voice AI" },
   { icon: Brain, name: "RAG Knowledge Base" },
-  { icon: CalendarDays, name: "Calendar Auto-Join" },
+  { icon: CalendarDays, name: "Google Calendar Sync" },
   { icon: FileText, name: "Auto Meeting Reports" },
   { icon: SlidersHorizontal, name: "5 Participation Levels" },
   { icon: Monitor, name: "Live Control Dashboard" },
