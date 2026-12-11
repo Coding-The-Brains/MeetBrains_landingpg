@@ -102,8 +102,9 @@ export default function PrivacyPolicy() {
 
       <Section title="Cookies on this website" id="cookies">
         <p>
-          This applies to meetbrains.ai only, not to the MeetBrains app. If you press Accept on the
-          cookie banner, we load two services that set cookies and record your visit:
+          This applies to meetbrains.ai and to the MeetBrains app at app.meetbrains.ai. If you press
+          Accept on the cookie banner on meetbrains.ai, we load two services on both, which set
+          cookies and record your visit:
         </p>
         <dl>
           <Row term="Google">
@@ -111,8 +112,8 @@ export default function PrivacyPolicy() {
             arrived, and whether our ads led to a visit or sign-up.
           </Row>
           <Row term="Meta">
-            The Meta Pixel: page views, so we can measure and target our ads on Facebook and
-            Instagram.
+            The Meta Pixel, run through Google Tag Manager: page views and sign-ups, so we can
+            measure and target our ads on Facebook and Instagram.
           </Row>
         </dl>
         <p>
@@ -121,9 +122,10 @@ export default function PrivacyPolicy() {
           meetings. Until you choose, and if you press Reject, neither service is loaded.
         </p>
         <p>
-          You can change your choice at any time with Cookie settings at the bottom of every page.
-          Withdrawing consent deletes their cookies from this site. We keep your choice in a cookie
-          called mb_consent for six months, then ask again.
+          You can change your choice at any time with Cookie settings at the bottom of every page on
+          meetbrains.ai; the app follows the same choice. Withdrawing consent deletes their cookies
+          from this site. We keep your choice in a cookie called mb_consent for six months, then ask
+          again.
         </p>
       </Section>
 
