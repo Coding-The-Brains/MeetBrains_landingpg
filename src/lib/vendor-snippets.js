@@ -1,7 +1,8 @@
-/* eslint-disable */
 /**
- * The vendors' own install snippets, verbatim apart from being wrapped in functions so they run
+ * The vendor's own install snippet, verbatim apart from being wrapped in a function so it runs
  * only when called (after the visitor accepts; see components/shared/tracking.tsx).
+ *
+ * There is no Meta Pixel snippet here: the pixel runs inside the Google Tag Manager container.
  */
 
 /** Google Tag Manager container snippet (the <head> part). */
@@ -11,16 +12,4 @@ export function installGoogleTagManager(containerId) {
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer',containerId);
-}
-
-/** Meta Pixel base code, up to (not including) its fbq('init') and fbq('track') calls. */
-export function installMetaPixelBase() {
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
 }
