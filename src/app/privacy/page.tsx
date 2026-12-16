@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, Row, Section } from "@/components/shared/legal-page";
+import { CookieSettingsButton } from "@/components/shared/tracking";
 
 export const metadata: Metadata = {
   title: "Privacy Policy - MeetBrains",
@@ -11,7 +12,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="11 December 2026"
+      updated="16 December 2026"
       intro="MeetBrains sends an AI agent into your meetings, so this policy is mostly about one thing: what happens to the recording and transcript of a conversation you and other people took part in. It is written to be read, not to be survived."
     >
       <Section title="Who we are">
@@ -91,41 +92,57 @@ export default function PrivacyPolicy() {
             Payments. Stripe handles your card directly; we only see the plan and the outcome.
           </Row>
           <Row term="Google">
-            Only if you connect Google Calendar, and only to read your events.
+            Only if you connect Google Calendar, and only to read your events. Measurement cookies
+            are separate: see Cookies on this website.
           </Row>
         </dl>
         <p>
-          We do not sell your data. Your meetings, transcripts, reports, uploaded documents and
-          account details are never shared for advertising.
+          We do not sell your data. Your meetings, calendar events, transcripts, reports and
+          uploaded documents are never shared for advertising. The only account details that can be
+          are your email address and name at sign-up, in hashed form, as described under Cookies on
+          this website.
         </p>
       </Section>
 
       <Section title="Cookies on this website" id="cookies">
         <p>
-          This applies to meetbrains.ai and to the MeetBrains app at app.meetbrains.ai. If you press
-          Accept on the cookie banner on meetbrains.ai, we load two services on both, which set
-          cookies and record your visit:
+          This applies to meetbrains.ai and to the sign-up page of the MeetBrains app. On those
+          pages we use three services that set cookies and record your visit:
         </p>
         <dl>
           <Row term="Google">
-            Google Tag Manager, Google Analytics and Google Ads: which pages you view, how you
-            arrived, and whether our ads led to a visit or sign-up.
+            Google Tag Manager, Google Analytics and Google Ads: which pages you view, what you
+            click, how you arrived, and whether our ads led to a visit or sign-up.
           </Row>
           <Row term="Meta">
-            The Meta Pixel, run through Google Tag Manager: page views and sign-ups, so we can
-            measure and target our ads on Facebook and Instagram.
+            The Meta Pixel: page views, clicks and sign-ups, so we can measure and target our ads
+            on Facebook and Instagram.
+          </Row>
+          <Row term="Microsoft">
+            Microsoft Clarity: clicks, scrolling and a replay of your visit, so we can see where our
+            pages are confusing. What you type into a form is hidden in the replay.
           </Row>
         </dl>
         <p>
           They receive your browser&rsquo;s details, the page addresses you visit and their own
-          cookie identifiers. We do not send them your name, email address or anything from your
-          meetings. Until you choose, and if you press Reject, neither service is loaded.
+          cookie identifiers. When you sign up, Google and Meta can also receive your email address
+          and name in hashed form, a code they can match to an account they already have but not read
+          as text. None of the three is loaded on the pages you use once you are signed in, so they
+          never see your meetings, transcripts, reports or documents.
         </p>
         <p>
-          You can change your choice at any time with Cookie settings at the bottom of every page on
-          meetbrains.ai; the app follows the same choice. Withdrawing consent deletes their cookies
-          from this site. We keep your choice in a cookie called mb_consent for six months, then ask
-          again.
+          In the European Economic Area, the United Kingdom and Switzerland we ask first: nothing is
+          loaded until you press Accept, and nothing if you press Reject. We go by your
+          device&rsquo;s time zone. Everywhere else these services are on from the start, and you can
+          turn them off at any time. If your browser sends a Global Privacy Control signal, we treat
+          that as a no.
+        </p>
+        <p>
+          To change your choice, open{" "}
+          <CookieSettingsButton className="text-foreground underline underline-offset-4 hover:no-underline" />
+          , here or at the bottom of every page on meetbrains.ai. The sign-up page follows the same
+          choice. Rejecting deletes their cookies from this site. We keep your choice in a cookie
+          called mb_consent for six months.
         </p>
       </Section>
 

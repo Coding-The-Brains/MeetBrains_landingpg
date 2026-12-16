@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import "@fontsource-variable/geist";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { Tracking } from "@/components/shared/tracking";
+import { TAG_LOADER } from "@/lib/tag-loader";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
@@ -77,13 +78,17 @@ export default function RootLayout({
       className={cn(jetbrainsMono.variable)}
       suppressHydrationWarning
     >
+      <head>
+        {/* Decides whether Google Tag Manager runs and loads it, before anything else. */}
+        <script dangerouslySetInnerHTML={{ __html: TAG_LOADER }} />
+      </head>
       <body
         className="min-h-screen bg-background text-foreground font-sans antialiased"
         suppressHydrationWarning
       >
         <ThemeProvider>
           {children}
-          {/* Google Tag Manager and Meta Pixel, only after the visitor accepts the banner. */}
+          {/* The cookie banner where one is needed, and the Cookie settings panel. */}
           <Tracking />
         </ThemeProvider>
       </body>

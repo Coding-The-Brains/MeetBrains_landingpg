@@ -1,30 +1,32 @@
 /**
- * The visitor's answer to "may we use Google and Meta measurement on this site?"
+ * The visitor's answer to "may we use Google, Meta and Microsoft measurement on this site?"
  *
- * Kept in a first-party cookie scoped to .meetbrains.ai, so one answer covers both meetbrains.ai
- * and www.meetbrains.ai (both serve this site); localStorage would ask again on each of them.
- * No answer means no tracking: nothing from Google or Meta is loaded until the visitor accepts.
+ * Kept in a first-party cookie scoped to .meetbrains.ai, so one answer covers meetbrains.ai,
+ * www.meetbrains.ai and the app's sign-up page. Who is measured without an answer, and who is asked
+ * first, is decided in one place: lib/tag-loader.js, which runs in <head> as window.mbTags.
  */
 export type ConsentChoice = "granted" | "denied";
 
-const COOKIE = "mb_consent";
-const KEEP_FOR_S = 60 * 60 * 24 * 180; // asked again after six months
+/** See tag-loader.js: "on" is measured without having been asked, "ask" is asked first. */
+export type ConsentState = ConsentChoice | "on" | "ask" | "signal" | "off";
 
-/** The production hosts of this site. Previews, localhost and other domains never load tags. */
-export const TRACKING_HOSTS = ["meetbrains.ai", "www.meetbrains.ai"];
-
-export function trackingAllowedHere(): boolean {
-  return TRACKING_HOSTS.includes(window.location.hostname);
+declare global {
+  interface Window {
+    mbTags?: {
+      loaded: boolean;
+      decision: () => ConsentState;
+      load: () => void;
+      update: (value: ConsentChoice) => void;
+    };
+  }
 }
+
+const COOKIE = "mb_consent";
+const KEEP_FOR_S = 60 * 60 * 24 * 180; // forgotten after six months
 
 function domainAttribute(): string {
   const host = window.location.hostname;
   return host === "meetbrains.ai" || host.endsWith(".meetbrains.ai") ? "; Domain=.meetbrains.ai" : "";
-}
-
-export function readConsent(): ConsentChoice | null {
-  const match = document.cookie.match(/(?:^|;\s*)mb_consent=(granted|denied)(?:;|$)/);
-  return match ? (match[1] as ConsentChoice) : null;
 }
 
 export function writeConsent(choice: ConsentChoice): void {
@@ -33,11 +35,7 @@ export function writeConsent(choice: ConsentChoice): void {
   listeners.forEach((listener) => listener());
 }
 
-/**
- * For React's useSyncExternalStore. "off" on the server and on hosts that never load tags;
- * "unset" until the visitor answers.
- */
-export type ConsentState = ConsentChoice | "unset" | "off";
+// For React's useSyncExternalStore. "off" on the server.
 const listeners = new Set<() => void>();
 
 export function subscribeConsent(listener: () => void): () => void {
@@ -46,20 +44,19 @@ export function subscribeConsent(listener: () => void): () => void {
 }
 
 export function consentSnapshot(): ConsentState {
-  if (!trackingAllowedHere()) return "off";
-  return readConsent() ?? "unset";
+  return window.mbTags?.decision() ?? "off";
 }
 
 export function serverConsentSnapshot(): ConsentState {
   return "off";
 }
 
-/** Remove the cookies Google and Meta set on this site, after consent is withdrawn. */
+/** Remove the cookies Google, Meta and Clarity set on this site, once the answer is no. */
 export function clearTrackingCookies(): void {
   const names = document.cookie
     .split(";")
     .map((part) => part.split("=")[0].trim())
-    .filter((name) => /^(_ga|_gid|_gat|_gcl_|_gac|_fbp|_fbc)/.test(name));
+    .filter((name) => /^(_ga|_gid|_gat|_gcl_|_gac|_fbp|_fbc|_clck|_clsk)/.test(name));
   const host = window.location.hostname;
   const domains = ["", `; Domain=${host}`, "; Domain=.meetbrains.ai", `; Domain=.${host}`];
   for (const name of names) {
@@ -69,7 +66,7 @@ export function clearTrackingCookies(): void {
   }
 }
 
-/** Opens the consent banner from anywhere on the page (footer and legal pages link to it). */
+/** Opens the settings panel from anywhere on the page (footer and legal pages link to it). */
 export const OPEN_SETTINGS_EVENT = "meetbrains:cookie-settings";
 
 export function openCookieSettings(): void {
