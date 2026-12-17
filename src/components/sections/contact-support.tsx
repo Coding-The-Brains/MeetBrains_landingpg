@@ -22,7 +22,9 @@ export function ContactSupport() {
   const company = companyLine();
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="pb-20 sm:pb-28 relative">
+    // scroll-mt: the section has no top padding, so without it a jump to #contact would put the
+    // heading under the fixed navbar.
+    <section id="contact" aria-labelledby="contact-heading" className="pb-20 sm:pb-28 relative scroll-mt-24">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
           <h2 id="contact-heading" className="text-2xl font-extrabold tracking-[-0.02em]">
