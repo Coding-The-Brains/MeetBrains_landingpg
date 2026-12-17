@@ -139,8 +139,9 @@ export function buildFaq(plans: Plan[], contact: FaqContact): FaqItem[] {
       ],
       [
         "It appears in the participant list under the name you give it, with the MeetBrains mark " +
-          "instead of a face, and if someone asks, it says it is an AI. You can also give it a greeting " +
-          "to say aloud as it joins; you write that greeting yourself.",
+          "instead of a face. If someone asks whether it is an AI, it says so, unless you have set it " +
+          "never to speak. You can also give it a greeting to say aloud as it joins; you write that " +
+          "greeting yourself.",
       ],
       [
         "Telling people it is coming, and having their consent to recording where the law requires " +
@@ -184,8 +185,8 @@ export function buildFaq(plans: Plan[], contact: FaqContact): FaqItem[] {
     answer: [
       [
         "Yes. While it is in the call, the Live page in the app shows the conversation as it happens, " +
-          "and you can mute the agent or make it leave at any time. Anyone in the meeting can also ask " +
-          "it to leave: it says goodbye and goes.",
+          "and you can mute the agent or make it leave at any time. Anyone in the meeting can also tell " +
+          "it by name to leave, and it says goodbye and goes.",
       ],
       ...(liveOverride.length
         ? [
