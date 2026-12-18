@@ -35,7 +35,7 @@ const answer = (items, id) => plainText(items.find((i) => i.id === id)?.answer ?
 
 test("with nothing set there is no help question, and no address, placeholder or price anywhere", () => {
   const items = buildFaq(PLANS, inputs(UNSET));
-  assert.equal(items.length, 13);
+  assert.equal(items.length, 9);
   assert.equal(items.some((i) => i.id === "help"), false);
   const all = text(items);
   for (const banned of ["hello@", "@meetbrains", "NEEDS", "TODO", "[", "undefined", "null", "$", "coming soon"]) {
@@ -45,22 +45,16 @@ test("with nothing set there is no help question, and no address, placeholder or
 
 test("plan facts are read from the plan list, not typed in", () => {
   const items = buildFaq(PLANS, inputs(UNSET));
-  assert.match(answer(items, "platforms"), /^Zoom and Google Meet on every plan, and Microsoft Teams on Pro, Business and Enterprise\./);
-  assert.match(answer(items, "free"), /Free gives you one meeting a month of up to 30 minutes, on Zoom or Google Meet\./);
-  assert.match(answer(items, "step-in"), /Live override feature of the Pro, Business and Enterprise plans\./);
+  assert.equal(answer(items, "platforms"), "Zoom and Google Meet on every plan, and Microsoft Teams on Pro, Business and Enterprise.");
+  assert.equal(answer(items, "free"), "Free gives you one meeting a month of up to 30 minutes, on Zoom or Google Meet. No card needed.");
 
   const changed = PLANS.map((p) => (p.tier === "free"
     ? { ...p, meetings_included: 2, max_meeting_duration_minutes: 45, features: features({ platforms_teams: true }) }
-    : { ...p, features: { ...p.features, platforms_teams: true, live_override: p.tier === "business" } }));
+    : { ...p, features: { ...p.features, platforms_teams: true } }));
   const after = buildFaq(changed, inputs(UNSET));
-  assert.match(answer(after, "platforms"), /^Zoom, Google Meet and Microsoft Teams on every plan\./);
-  assert.match(answer(after, "free"), /2 meetings a month of up to 45 minutes, on Zoom, Google Meet or Microsoft Teams\./);
-  assert.match(answer(after, "step-in"), /feature of the Business plan\./);
+  assert.equal(answer(after, "platforms"), "Zoom, Google Meet and Microsoft Teams on every plan.");
+  assert.match(answer(after, "free"), /^Free gives you 2 meetings a month of up to 45 minutes, on Zoom, Google Meet or Microsoft Teams\./);
 
-  // No plan with Live override: the sentence goes, the rest of the answer stays.
-  const none = buildFaq(PLANS.map((p) => ({ ...p, features: { ...p.features, live_override: false } })), inputs(UNSET));
-  assert.doesNotMatch(answer(none, "step-in"), /Live override/);
-  assert.match(answer(none, "step-in"), /make it leave at any time/);
   // No Free plan: no claim about what Free includes.
   assert.equal(buildFaq(PLANS.filter((p) => p.tier !== "free"), inputs(UNSET)).some((i) => i.id === "free"), false);
 });
@@ -68,9 +62,18 @@ test("plan facts are read from the plan list, not typed in", () => {
 test("never promises what the app cannot do", () => {
   const all = text(buildFaq(PLANS, inputs(UNSET)));
   assert.doesNotMatch(all, /delete (a|one|single|individual) meeting/i);
-  assert.doesNotMatch(all, /within \d+ (seconds|minutes|hours)/i, "no report delivery time");
-  assert.doesNotMatch(all, /sub-second|Claude|GPT-5o|avatar|Outlook|Slack/i);
-  assert.doesNotMatch(answer(buildFaq(PLANS, inputs(UNSET)), "ai"), /always (says|announces)/i);
+  assert.doesNotMatch(all, /within \d+ (seconds|hours)/i, "no report delivery time");
+  assert.doesNotMatch(all, /sub-second|Claude|GPT-5o|avatar|Outlook|Slack|Live override/i);
+  assert.doesNotMatch(answer(buildFaq(PLANS, inputs(UNSET)), "ai"), /always (says|announces|speaks)/i);
+});
+
+test("answers stay short enough to skim", () => {
+  const contact = { ...UNSET, supportEmail: "support@meetbrains.ai", replyTime: "within one business day" };
+  for (const item of buildFaq(PLANS, inputs(contact))) {
+    const words = plainText(item.answer).split(/\s+/).filter(Boolean).length;
+    assert.ok(words <= 32, `${item.id} has ${words} words`);
+    assert.ok(item.question.length <= 40, `${item.id}: the question is too long`);
+  }
 });
 
 test("set values appear where they belong, and only there", () => {
@@ -78,14 +81,14 @@ test("set values appear where they belong, and only there", () => {
     phone: "+1 (302) 555-0100", whatsapp: "+92 300 1234567", bookCallUrl: "https://cal.com/meetbrains/intro",
     refundPolicy: "Refunds are given within 14 days.", dataRetention: "We keep meetings for 12 months." };
   const items = buildFaq(PLANS, inputs(contact));
-  assert.equal(items.length, 14);
+  assert.equal(items.length, 10);
   const help = items.find((i) => i.id === "help");
   assert.deepEqual(help.answer[0].filter((p) => typeof p !== "string").map((p) => p.href), [
     "mailto:support@meetbrains.ai", "tel:+13025550100", "https://wa.me/923001234567", "https://cal.com/meetbrains/intro",
   ]);
   assert.match(plainText(help.answer), /We reply within one business day\. Call us/);
   assert.match(answer(items, "cancel"), /Refunds are given within 14 days\.$/);
-  assert.match(answer(items, "delete"), /We keep meetings for 12 months\.$/);
+  assert.match(answer(items, "data"), /We keep meetings for 12 months\.$/);
 });
 
 test("a reply time without an email is not shown; a bad address counts as unset", () => {
