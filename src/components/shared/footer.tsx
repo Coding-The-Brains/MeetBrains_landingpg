@@ -2,14 +2,19 @@
 
 import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { channels, companyLine } from "@/lib/contact";
 import { Logo } from "./logo";
 import { CookieSettingsButton } from "./tracking";
 
+// Support appears only once lib/contact.ts has a way to reach us. It used to mail
+// hello@meetbrains.ai, which bounced: meetbrains.ai had no mailbox.
 const footerLinks = [
+  { label: "FAQ", href: "/#faq" },
+  ...(channels().length ? [{ label: "Support", href: "/#contact" }] : []),
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
-  { label: "Contact", href: "mailto:hello@meetbrains.ai" },
 ];
+const company = companyLine();
 
 export function Footer() {
   const scrollToTop = () => {
@@ -27,12 +32,13 @@ export function Footer() {
           className="flex items-center gap-3"
         >
           <Logo />
-          <span className="text-xs text-muted-foreground">
-            &copy; 2026 MeetBrains. All rights reserved.
+          <span className="flex flex-col gap-0.5 text-xs text-muted-foreground">
+            <span>&copy; 2026 MeetBrains. All rights reserved.</span>
+            {company && <span>Operated by {company}</span>}
           </span>
         </motion.div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           {footerLinks.map((link, i) => (
             <motion.a
               key={link.label}
