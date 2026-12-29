@@ -208,6 +208,17 @@
   .animate-price-roll { animation: price-roll 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
   .animate-demo-enter { animation: demo-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards; }
 }
+
+/* Sections below the first screen. The browser lays them out and paints them as they come near
+   the viewport, instead of all of them before the first paint: on a slow phone that work was most
+   of the wait for the first screen. Until a section is drawn it holds a stand-in height; once
+   drawn, its real one is kept (auto). content-visibility clips at the section's edge, so
+   overflow-clip-margin lets the glow line on the top edge (top: -1px) show as before. */
+.render-when-near {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+  overflow-clip-margin: 4px;
+}
 .animate-aurora { animation: aurora 20s ease-in-out infinite; }
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-shimmer { animation: shimmer 3s ease-in-out infinite; }

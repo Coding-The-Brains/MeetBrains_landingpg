@@ -51,7 +51,7 @@ const stepVariants = {
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 sm:py-28 relative section-glow-top">
+    <section id="how-it-works" className="render-when-near py-20 sm:py-28 relative section-glow-top">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

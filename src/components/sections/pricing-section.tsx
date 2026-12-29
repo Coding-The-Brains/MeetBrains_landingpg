@@ -161,7 +161,7 @@ export function PricingSection({ plans }: { plans: Plan[] }) {
   const free = plans.find((p) => p.tier === "free");
 
   return (
-    <section id="pricing" className="py-20 sm:py-28 bg-muted relative section-glow-top">
+    <section id="pricing" className="render-when-near py-20 sm:py-28 bg-muted relative section-glow-top">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* No entrance animation here: it starts at opacity 0, so without JavaScript (or before it
             loads) the prices would be invisible. The prices still roll as they come into view. */}

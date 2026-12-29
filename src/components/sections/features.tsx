@@ -75,7 +75,7 @@ const cardVariants = {
 
 export function Features() {
   return (
-    <section id="features" className="py-20 sm:py-28 bg-muted relative dot-grid section-glow-top">
+    <section id="features" className="render-when-near py-20 sm:py-28 bg-muted relative dot-grid section-glow-top">
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

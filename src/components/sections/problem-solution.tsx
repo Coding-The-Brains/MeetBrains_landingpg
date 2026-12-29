@@ -29,7 +29,7 @@ const cardItem = {
 
 export function ProblemSolution() {
   return (
-    <section className="py-20 sm:py-28">
+    <section className="render-when-near py-20 sm:py-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
