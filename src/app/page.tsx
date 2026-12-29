@@ -7,7 +7,6 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { Pricing } from "@/components/sections/pricing";
 import { Faq } from "@/components/sections/faq";
 import { ContactSupport } from "@/components/sections/contact-support";
-import { Testimonials } from "@/components/sections/testimonials";
 import { Footer } from "@/components/shared/footer";
 
 export default function Home() {
@@ -40,7 +39,6 @@ export default function Home() {
           <Pricing />
           <Faq />
           <ContactSupport />
-          <Testimonials />
         </div>
       </main>
       <Footer />
