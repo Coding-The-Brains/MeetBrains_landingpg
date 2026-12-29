@@ -1,18 +1,32 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono } from "next/font/google";
-import "@fontsource-variable/geist";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { Tracking } from "@/components/shared/tracking";
 import { TAG_LOADER } from "@/lib/tag-loader";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
+// The page's own typeface, and the one the first screen is set in: preloaded, so it arrives with
+// the page instead of after the stylesheet has been read. The same file @fontsource-variable/geist
+// ships (Latin, every weight); the site has no text outside it. adjustFontFallback is off so that,
+// until it arrives, text shows in the system font as before.
+const geist = localFont({
+  src: "../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+  variable: "--font-geist",
+  weight: "100 900",
+  display: "swap",
+  adjustFontFallback: false,
+});
 
+// Small labels only (the demo's timer, badges, section eyebrows), so not preloaded: a preload
+// would compete with the first screen for a phone's bandwidth.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
+  preload: false,
 });
 
 function resolveSiteUrl() {
@@ -75,7 +89,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(jetbrainsMono.variable)}
+      className={cn(geist.variable, jetbrainsMono.variable)}
       suppressHydrationWarning
     >
       <head>
