@@ -143,13 +143,10 @@ export function Hero() {
           </motion.div>
 
           {/* ─── Right: Product demo (meeting simulation) ─── */}
-          <motion.div
-            style={{ y: simY }}
-            initial={{ opacity: 0, x: 40, scale: 0.96 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="relative"
-          >
+          {/* The entrance is a CSS animation (animate-demo-enter), so it plays as the page appears.
+              As a framer-motion initial state it was invisible until the page's JavaScript had
+              loaded: seconds on a slow phone, where the demo is in the first screen. */}
+          <motion.div style={{ y: simY }} className="relative animate-demo-enter">
             {/* Glow ring behind the simulation */}
             <div className="absolute -inset-4 bg-gradient-to-br from-primary/[0.06] via-transparent to-teal/[0.06] rounded-3xl blur-2xl pointer-events-none animate-glow-pulse" />
 
