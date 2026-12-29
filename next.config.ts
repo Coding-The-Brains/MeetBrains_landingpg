@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   // build happens off-box and only .next/standalone + static assets are shipped.
   output: "standalone",
   reactCompiler: true,
+  experimental: {
+    // The stylesheet goes into the page itself instead of a separate file: a first visit on a slow
+    // phone no longer waits for one more request (a new connection, on this server) before it can
+    // draw anything. The CSS is about 14 KB compressed.
+    inlineCss: true,
+  },
   images: {
     remotePatterns: [
       {
