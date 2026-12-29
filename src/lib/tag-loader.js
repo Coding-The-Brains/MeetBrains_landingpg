@@ -1,7 +1,7 @@
 /**
  * The script that decides whether Google Tag Manager runs, and loads it. It goes inline in <head>
- * (app/layout.tsx), so a visit is counted from its first moment: most people who come from an ad
- * on a phone leave within seconds, before React has started.
+ * (app/layout.tsx), so the decision is ready before the page's own code starts and the cookie
+ * banner (components/shared/tracking.tsx) can ask it.
  *
  * Everything marketing uses (Google Analytics and Ads, the Meta Pixel, Microsoft Clarity) runs
  * inside the container, so this one decision covers all of it.
@@ -12,9 +12,17 @@
  *   3. In the EEA, the UK and Switzerland the law wants a yes first: nothing loads until Accept.
  *   4. Everywhere else it loads, and "Cookie settings" in the footer turns it off.
  *
- * Where someone is comes from their device's time zone: no lookup, nothing sent anywhere. Google's
- * own tags get a second check by address (the region list below), for a European whose device is
- * set to another zone.
+ * When: the container starts once the page is on screen, not while it is being drawn. Almost every
+ * visitor comes from an ad on a phone, and the container brings about 400 KB of scripts (the Meta
+ * Pixel alone is about 280 KB); loaded with the page, they slowed the first screen down. So it
+ * starts when the page has loaded and the browser is idle (at most 2 seconds later), at once when
+ * the visitor touches, scrolls or types, and in any case 4 seconds after the page started, so a
+ * slow image or font never holds measurement back. Pressing Accept loads it at once.
+ *
+ * Where someone is comes from their device's time zone: no lookup, nothing sent anywhere. It is
+ * read only when the decision is first needed (reading it costs a slow phone about 80 ms the first
+ * time). Google's own tags get a second check by address (the region list below), for a European
+ * whose device is set to another zone.
  *
  * The app's sign-up page follows the same rules with its own copy of this script, in
  * frontend/index.html of the app repository. Change both together.
@@ -26,9 +34,18 @@ export const TAG_LOADER = `(function () {
   var HOSTS = ['meetbrains.ai', 'www.meetbrains.ai'];
   var ASK_FIRST = /^(Europe\\/|Arctic\\/Longyearbyen$|Asia\\/(Nicosia|Famagusta)$|Africa\\/Ceuta$|Atlantic\\/(Azores|Canary|Faeroe|Faroe|Madeira|Reykjavik)$|America\\/(Cayenne|Guadeloupe|Marigot|Martinique)$|Indian\\/(Mayotte|Reunion)$)/;
   var ASK_FIRST_COUNTRIES = 'AT BE BG CH CY CZ DE DK EE ES FI FR GB GF GP GR HR HU IE IS IT LI LT LU LV MF MQ MT NL NO PL PT RE RO SE SI SK YT'.split(' ');
-  var w = window, d = document, zone = '';
-  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  // When the container starts without being asked to: after load, when idle, but never later than this.
+  var IDLE_WAIT_MS = 2000, LATEST_MS = 4000;
+  var STARTERS = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+  var w = window, d = document, zone = null;
 
+  function timeZone() {
+    if (zone === null) {
+      zone = '';
+      try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    }
+    return zone;
+  }
   function gtag() { w.dataLayer.push(arguments); }
   function all(value, extra) {
     var settings = { ad_storage: value, analytics_storage: value, ad_user_data: value, ad_personalization: value };
@@ -45,7 +62,7 @@ export const TAG_LOADER = `(function () {
       var answer = /(?:^|;\\s*)mb_consent=(granted|denied)(?:;|$)/.exec(d.cookie);
       if (answer) return answer[1];
       if (navigator.globalPrivacyControl === true) return 'signal';
-      return ASK_FIRST.test(zone) ? 'ask' : 'on';
+      return ASK_FIRST.test(timeZone()) ? 'ask' : 'on';
     },
     load: function () {
       var decision = tags.decision();
@@ -63,5 +80,20 @@ export const TAG_LOADER = `(function () {
     // A choice made while the tags are already running.
     update: function (value) { if (tags.loaded) gtag('consent', 'update', all(value)); }
   };
-  tags.load();
+
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    for (var i = 0; i < STARTERS.length; i++) w.removeEventListener(STARTERS[i], start, true);
+    tags.load();
+  }
+  function whenIdle() {
+    if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: IDLE_WAIT_MS });
+    else w.setTimeout(start, 0);
+  }
+  if (d.readyState === 'complete') whenIdle();
+  else w.addEventListener('load', whenIdle);
+  for (var i = 0; i < STARTERS.length; i++) w.addEventListener(STARTERS[i], start, { capture: true, passive: true });
+  w.setTimeout(start, LATEST_MS);
 })();`;

@@ -79,7 +79,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Decides whether Google Tag Manager runs and loads it, before anything else. */}
+        {/* Decides whether Google Tag Manager runs, and starts it once the page is on screen. */}
         <script dangerouslySetInnerHTML={{ __html: TAG_LOADER }} />
       </head>
       <body
