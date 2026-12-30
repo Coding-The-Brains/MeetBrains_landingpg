@@ -15,9 +15,11 @@
  * When: the container starts once the page is on screen, not while it is being drawn. Almost every
  * visitor comes from an ad on a phone, and the container brings about 400 KB of scripts (the Meta
  * Pixel alone is about 280 KB); loaded with the page, they slowed the first screen down. So it
- * starts when the page has loaded and the browser is idle (at most 2 seconds later), at once when
- * the visitor touches, scrolls or types, and in any case 4 seconds after the page started, so a
- * slow image or font never holds measurement back. Pressing Accept loads it at once.
+ * starts when the page has loaded and the browser is idle, but at most half a second after load:
+ * the page is rarely idle then (its animations keep running), and every second of waiting is a
+ * second later for PageView and for the 15-second engaged-visit event that ads are optimised on.
+ * It starts at once when the visitor touches, scrolls or types, and in any case 4 seconds after
+ * the page started, so a slow image or font never holds measurement back. Accept loads it at once.
  *
  * Where someone is comes from their device's time zone: no lookup, nothing sent anywhere. It is
  * read only when the decision is first needed (reading it costs a slow phone about 80 ms the first
@@ -35,7 +37,7 @@ export const TAG_LOADER = `(function () {
   var ASK_FIRST = /^(Europe\\/|Arctic\\/Longyearbyen$|Asia\\/(Nicosia|Famagusta)$|Africa\\/Ceuta$|Atlantic\\/(Azores|Canary|Faeroe|Faroe|Madeira|Reykjavik)$|America\\/(Cayenne|Guadeloupe|Marigot|Martinique)$|Indian\\/(Mayotte|Reunion)$)/;
   var ASK_FIRST_COUNTRIES = 'AT BE BG CH CY CZ DE DK EE ES FI FR GB GF GP GR HR HU IE IS IT LI LT LU LV MF MQ MT NL NO PL PT RE RO SE SI SK YT'.split(' ');
   // When the container starts without being asked to: after load, when idle, but never later than this.
-  var IDLE_WAIT_MS = 2000, LATEST_MS = 4000;
+  var IDLE_WAIT_MS = 500, LATEST_MS = 4000;
   var STARTERS = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
   var w = window, d = document, zone = null;
 

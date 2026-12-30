@@ -65,12 +65,12 @@ test("outside Europe a visit is measured, once the page is on screen", () => {
   }
 });
 
-test("the container waits for load and an idle moment, at most 2 seconds after load", () => {
+test("the container waits for load and an idle moment, at most half a second after load", () => {
   const v = visit();
   v.fire("load");
   assert.deepEqual(v.inserted, [], "not inside the load event itself");
   assert.equal(v.idleCallbacks.length, 1);
-  assert.equal(v.idleCallbacks[0].options.timeout, 2000);
+  assert.equal(v.idleCallbacks[0].options.timeout, 500);
   v.idleCallbacks[0].fn();
   assert.deepEqual(v.inserted, [GTM]);
 });
