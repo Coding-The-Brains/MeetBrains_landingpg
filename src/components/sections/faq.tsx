@@ -46,7 +46,7 @@ export async function Faq() {
   );
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="relative py-20 sm:py-28 section-glow-top">
+    <section id="faq" aria-labelledby="faq-heading" className="render-when-near relative py-20 sm:py-28 section-glow-top">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">

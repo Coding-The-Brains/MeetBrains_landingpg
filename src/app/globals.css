@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains);
-  --font-heading: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -196,9 +196,29 @@
   from { transform: translateY(-95%); filter: blur(2px); }
 }
 
+/* The demo beside the headline slides in as the page appears. In CSS, not JavaScript, so it plays
+   as soon as the page is drawn instead of waiting for the page's code: on a slow phone that wait
+   was seconds. translate and scale leave transform to the scroll parallax. */
+@keyframes demo-enter {
+  from { opacity: 0; translate: 40px 0; scale: 0.96; }
+}
+
 /* Not shortened but off for reduced motion: one frame of it is a wrong price. */
 @media (prefers-reduced-motion: no-preference) {
   .animate-price-roll { animation: price-roll 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .animate-demo-enter { animation: demo-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards; }
+}
+
+/* Sections below the first screen are skipped until the first screen has been painted: on a slow
+   phone, laying out the whole page before the first paint was most of the wait for it. Right after
+   that paint lib/first-screen.js adds first-screen-shown and the browser lays out the rest, so
+   in-page links and the FAQ's sticky heading work on real heights. While skipped, a section holds
+   a stand-in height. content-visibility clips at the section's edge; overflow-clip-margin lets the
+   glow line on the top edge (top: -1px) through. */
+html:not(.first-screen-shown) .render-when-near {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+  overflow-clip-margin: 4px;
 }
 .animate-aurora { animation: aurora 20s ease-in-out infinite; }
 .animate-float { animation: float 6s ease-in-out infinite; }

@@ -22,7 +22,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-border py-8 relative">
+    <footer className="render-when-near border-t border-border py-8 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
