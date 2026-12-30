@@ -98,15 +98,19 @@ export default function PrivacyPolicy() {
           </Row>
           <Row term="What we never do">
             We do not sell Google user data, use it for advertising, or use it to train AI models,
-            ours or anyone else&rsquo;s. People at MeetBrains do not read it, except when you ask us
-            for help with your account, to investigate abuse or a security problem, or when the law
-            requires it.
+            ours or anyone else&rsquo;s. People at MeetBrains do not read it unless you explicitly
+            agree that we may look at the specific data involved (for example, an event you ask us
+            to help with), or it is necessary for security purposes such as investigating abuse, or
+            to comply with the law.
           </Row>
           <Row term="How long we keep it">
-            While your calendar is connected. Disconnecting Google Calendar in Settings deletes the
-            stored events and our access to your calendar, and asks Google to withdraw
-            MeetBrains&rsquo; access; deleting your account does the same. You can also remove
-            MeetBrains&rsquo; access yourself at any time in your{" "}
+            The calendar events we store are kept while your calendar is connected. Disconnecting
+            Google Calendar in Settings deletes them and our access to your calendar, and asks
+            Google to withdraw MeetBrains&rsquo; access; deleting your account does the same.
+            Details you chose to copy into a meeting you scheduled (its link, title, times and
+            description) are part of that meeting from then on, so they stay with it after you
+            disconnect and are kept and deleted like the rest of your meeting data (see How long we
+            keep it). You can also remove MeetBrains&rsquo; access yourself at any time in your{" "}
             <a href={GOOGLE_PERMISSIONS} className={link} target="_blank" rel="noopener noreferrer">
               Google Account
             </a>
@@ -231,9 +235,10 @@ export default function PrivacyPolicy() {
           accounting purposes.
         </p>
         <p>
-          Calendar events and Google access are kept only while your calendar is connected (see
-          Google account and Calendar data). Server logs are kept only as long as we need them for
-          security and debugging.
+          Stored calendar events and Google access are kept only while your calendar is connected;
+          details you copied from your calendar into a scheduled meeting are kept with that meeting
+          (see Google account and Calendar data). Server logs are kept only as long as we need them
+          for security and debugging.
         </p>
       </Section>
 
