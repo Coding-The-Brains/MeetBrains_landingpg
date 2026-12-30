@@ -3,6 +3,7 @@ import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { Tracking } from "@/components/shared/tracking";
+import { FIRST_SCREEN } from "@/lib/first-screen";
 import { TAG_LOADER } from "@/lib/tag-loader";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -93,6 +94,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Lays out the sections below the first screen once the first screen has been painted. */}
+        <script dangerouslySetInnerHTML={{ __html: FIRST_SCREEN }} />
         {/* Decides whether Google Tag Manager runs, and starts it once the page is on screen. */}
         <script dangerouslySetInnerHTML={{ __html: TAG_LOADER }} />
       </head>
