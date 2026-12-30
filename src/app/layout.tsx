@@ -20,14 +20,13 @@ const geist = localFont({
   adjustFontFallback: false,
 });
 
-// Small labels only (the demo's timer, badges, section eyebrows), so not preloaded: a preload
-// would compete with the first screen for a phone's bandwidth.
+// The demo's timer, badges and labels, which are in the first screen now that the demo shows with
+// the page: preloaded too, so they do not swap from a fallback font while the demo slides in.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
-  preload: false,
 });
 
 function resolveSiteUrl() {
