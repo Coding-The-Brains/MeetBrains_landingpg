@@ -9,6 +9,14 @@
  * 18 Dec 2026 meetbrains.ai had no MX record, so hello@meetbrains.ai bounced. The app has its own
  * copy of the address in frontend/src/lib/support.ts; set the same one there.
  */
+/**
+ * Where questions about the Privacy Policy and Terms, data requests and Enterprise enquiries go.
+ * It is also the support and developer contact on MeetBrains' Google sign-in and Calendar consent
+ * screen, which Google checks against the Privacy Policy. Replace it once a meetbrains.ai mailbox
+ * receives mail (meetbrains.ai has no MX record, so hello@meetbrains.ai bounced).
+ */
+export const LEGAL_EMAIL = "awais@ctbagents.com";
+
 export type Contact = {
   /** The address customers write to, for example "support@meetbrains.ai". */
   supportEmail: string | null;
