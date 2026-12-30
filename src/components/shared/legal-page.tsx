@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { LEGAL_EMAIL } from "@/lib/contact";
 import { CookieSettingsButton } from "./tracking";
 
 /**
@@ -39,10 +40,10 @@ export function LegalPage({
       <p className="text-sm leading-relaxed text-muted-foreground">
         Coding The Brains LLC &middot; Questions about this document:{" "}
         <a
-          href="mailto:hello@meetbrains.ai"
+          href={`mailto:${LEGAL_EMAIL}`}
           className="text-foreground underline underline-offset-4 hover:no-underline"
         >
-          hello@meetbrains.ai
+          {LEGAL_EMAIL}
         </a>
         {" "}&middot;{" "}
         <CookieSettingsButton className="text-foreground underline underline-offset-4 hover:no-underline" />

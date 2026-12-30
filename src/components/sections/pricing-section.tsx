@@ -5,6 +5,7 @@ import { useInView } from "framer-motion";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SIGNUP_URL } from "@/components/shared/signup-cta";
+import { LEGAL_EMAIL } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import {
   type Cycle,
@@ -17,7 +18,7 @@ import {
   priceFor,
 } from "@/lib/plans";
 
-const ENTERPRISE_MAIL = "mailto:hello@meetbrains.ai?subject=MeetBrains%20Enterprise";
+const ENTERPRISE_MAIL = `mailto:${LEGAL_EMAIL}?subject=MeetBrains%20Enterprise`;
 
 /**
  * The price, spinning down from higher numbers as it scrolls into view.

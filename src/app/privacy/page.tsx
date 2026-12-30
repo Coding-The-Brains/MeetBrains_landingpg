@@ -1,6 +1,19 @@
 import type { Metadata } from "next";
 import { LegalPage, Row, Section } from "@/components/shared/legal-page";
 import { CookieSettingsButton } from "@/components/shared/tracking";
+import { LEGAL_EMAIL } from "@/lib/contact";
+
+const USER_DATA_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
+const GOOGLE_PERMISSIONS = "https://myaccount.google.com/connections";
+const link = "text-foreground underline underline-offset-4 hover:no-underline";
+
+function Email() {
+  return (
+    <a href={`mailto:${LEGAL_EMAIL}`} className={link}>
+      {LEGAL_EMAIL}
+    </a>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Privacy Policy - MeetBrains",
@@ -12,13 +25,13 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="16 December 2026"
+      updated="31 December 2026"
       intro="MeetBrains sends an AI agent into your meetings, so this policy is mostly about one thing: what happens to the recording and transcript of a conversation you and other people took part in. It is written to be read, not to be survived."
     >
       <Section title="Who we are">
         <p>
           MeetBrains is operated by Coding The Brains LLC (&ldquo;we&rdquo;). We are the data
-          controller for the information described here. You can reach us at hello@meetbrains.ai.
+          controller for the information described here. You can reach us at <Email />.
         </p>
       </Section>
 
@@ -26,7 +39,8 @@ export default function PrivacyPolicy() {
         <dl>
           <Row term="Account">
             Your name, email address, password (stored only as a hash, never in readable form) and
-            optional company name.
+            optional company name. If you sign up or sign in with Google, Google tells us your name
+            and email address instead; see Google account and Calendar data below.
           </Row>
           <Row term="Meetings">
             The meeting link, title, and the times you scheduled. When your agent attends, we
@@ -38,8 +52,10 @@ export default function PrivacyPolicy() {
             agent.
           </Row>
           <Row term="Calendar">
-            If you connect Google Calendar we read your upcoming events so meetings can be filled in
-            for you. Read-only access. We never create, edit or delete anything in your calendar.
+            If you connect Google Calendar, the events in your calendar for the next 14 days, so you
+            can send your agent to one of them. Read-only: we never create, edit or delete anything
+            in your calendar. Exactly what we read and keep is set out under Google account and
+            Calendar data below.
           </Row>
           <Row term="Billing">
             Your plan and credit history. Card details go directly to Stripe and are never sent to
@@ -50,6 +66,61 @@ export default function PrivacyPolicy() {
             debugging.
           </Row>
         </dl>
+      </Section>
+
+      <Section title="Google account and Calendar data" id="google-data">
+        <p>
+          MeetBrains asks Google for two kinds of access. Each is your choice, and Google shows you
+          exactly what is being asked for before you agree.
+        </p>
+        <dl>
+          <Row term="Sign in with Google">
+            Your name and email address (Google&rsquo;s openid, email and profile permissions), to
+            create your MeetBrains account or sign you in. We keep only your name and email address,
+            and we never see your Google password.
+          </Row>
+          <Row term="Google Calendar">
+            Only if you connect it in Settings, and read-only (Google&rsquo;s calendar.readonly
+            permission). While it is connected, about every 15 minutes we read the events in your
+            primary calendar from now until 14 days ahead: each event&rsquo;s title, description,
+            location, start and end time, video-meeting details, and its guests&rsquo; names, email
+            addresses and replies. We keep the title, description, times, the meeting link found in
+            those details, and the guest list.
+          </Row>
+          <Row term="How we use it">
+            To show your upcoming meetings in MeetBrains so you can send your agent to one of them.
+            When you pick a meeting, its link, title, times and description fill in the meeting form;
+            you can change them before you send the agent, and what you send becomes that
+            meeting&rsquo;s details and part of the agent&rsquo;s briefing. If your plan includes the
+            in-app assistant, it can also see the title, start time and link of up to eight of your
+            meetings in the coming week, so it can answer questions about them. Both are processed by
+            OpenAI (see Who else processes it).
+          </Row>
+          <Row term="What we never do">
+            We do not sell Google user data, use it for advertising, or use it to train AI models,
+            ours or anyone else&rsquo;s. People at MeetBrains do not read it, except when you ask us
+            for help with your account, to investigate abuse or a security problem, or when the law
+            requires it.
+          </Row>
+          <Row term="How long we keep it">
+            While your calendar is connected. Disconnecting Google Calendar in Settings deletes the
+            stored events and our access to your calendar, and asks Google to withdraw
+            MeetBrains&rsquo; access; deleting your account does the same. You can also remove
+            MeetBrains&rsquo; access yourself at any time in your{" "}
+            <a href={GOOGLE_PERMISSIONS} className={link} target="_blank" rel="noopener noreferrer">
+              Google Account
+            </a>
+            .
+          </Row>
+        </dl>
+        <p>
+          MeetBrains&rsquo; use and transfer to any other app of information received from Google APIs
+          will adhere to the{" "}
+          <a href={USER_DATA_POLICY} className={link} target="_blank" rel="noopener noreferrer">
+            Google API Services User Data Policy
+          </a>
+          , including the Limited Use requirements.
+        </p>
       </Section>
 
       <Section title="Other people in the meeting">
@@ -67,8 +138,8 @@ export default function PrivacyPolicy() {
         </p>
         <p>
           If you are in a meeting where a MeetBrains agent is present and you want the record of
-          your contribution deleted, write to hello@meetbrains.ai and we will remove it, whether or
-          not you are a customer.
+          your contribution deleted, write to <Email /> and we will remove it, whether or not you are
+          a customer.
         </p>
       </Section>
 
@@ -79,11 +150,16 @@ export default function PrivacyPolicy() {
         <dl>
           <Row term="OpenAI">
             Receives meeting audio and transcript text so the agent can listen, speak and write your
-            report, and processes documents you upload so the agent can refer to them. Used through
-            OpenAI&rsquo;s API, which does not train on data submitted through it.
+            report, and processes documents you upload so the agent can refer to them. It also
+            receives the meeting details and briefing you send your agent (including a description
+            filled in from your calendar) and, when you use the in-app assistant, the title, start
+            time and link of your upcoming calendar meetings. Used through OpenAI&rsquo;s API, which
+            does not train on data submitted through it.
           </Row>
           <Row term="Recall.ai">
-            Joins the call on our behalf and streams us the audio.
+            Joins the call on our behalf and sends us the meeting audio, captions and
+            participants&rsquo; names. Recall.ai may keep meeting media for a limited time under its
+            own retention settings.
           </Row>
           <Row term="Amazon Web Services">
             Hosting, databases and email delivery. Data is stored in the United States.
@@ -92,8 +168,8 @@ export default function PrivacyPolicy() {
             Payments. Stripe handles your card directly; we only see the plan and the outcome.
           </Row>
           <Row term="Google">
-            Only if you connect Google Calendar, and only to read your events. Measurement cookies
-            are separate: see Cookies on this website.
+            Sign in with Google and, if you connect it, Google Calendar, as described under Google
+            account and Calendar data. Measurement cookies are separate: see Cookies on this website.
           </Row>
         </dl>
         <p>
@@ -148,24 +224,29 @@ export default function PrivacyPolicy() {
 
       <Section title="How long we keep it">
         <p>
-          Transcripts, reports and uploaded documents are kept until you delete them or close your
-          account. Deleting a meeting removes its transcript and report. Closing your account
-          removes your content within 30 days, except where we are required to keep billing records
-          for tax and accounting purposes.
+          Uploaded documents are kept until you delete them or close your account. Transcripts and
+          reports are kept until you close your account; to have a single meeting&rsquo;s transcript
+          and report deleted sooner, write to <Email />. Closing your account removes your content
+          within 30 days, except where we are required to keep billing records for tax and
+          accounting purposes.
         </p>
-        <p>Server logs are kept for 30 days.</p>
+        <p>
+          Calendar events and Google access are kept only while your calendar is connected (see
+          Google account and Calendar data). Server logs are kept only as long as we need them for
+          security and debugging.
+        </p>
       </Section>
 
       <Section title="Your rights">
         <p>
           You can ask us for a copy of your data, ask us to correct it, or ask us to delete it, by
-          writing to hello@meetbrains.ai. We will respond within 30 days. If you are in the EU, UK
-          or California you have these rights under law; we extend them to everyone regardless of
-          where you live.
+          writing to <Email />. We will respond within 30 days. If you are in the EU, UK or
+          California you have these rights under law; we extend them to everyone regardless of where
+          you live.
         </p>
         <p>
-          You can disconnect Google Calendar at any time in Settings, which revokes our access
-          immediately.
+          You can disconnect Google Calendar at any time in Settings: we delete the stored events
+          and ask Google to withdraw our access straight away.
         </p>
       </Section>
 
